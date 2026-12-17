@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#360711" />
+    <title>Dya &amp; Nanda — Happy Wedding, Bu Yuli</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Paper Grain Texture Overlay -->
+    <div class="grain-layer" aria-hidden="true"></div>
+
+    <!-- Subtle Ambient Photo Ribbon Backdrop (visible softly behind Lock & Envelope) -->
+    <div class="ambient-photo-veil" id="ambient-photo-veil" aria-hidden="true">
+      <div class="ribbon-track" id="ribbon-track-1"></div>
+      <div class="ribbon-track reverse" id="ribbon-track-2"></div>
+      <div class="crimson-silk-vignette"></div>
+    </div>
+
+    <!-- Persistent Three.js 3D Crimson Alpine & Envelope Stage -->
+    <div class="world-3d-canvas" id="world-3d-canvas"></div>
+
+    <!-- STAGE 0: WEDDING DATE PIN GATE (17122026) -->
+    <section class="viewport-stage active" id="stage-lock" aria-label="Gerbang Tanggal Pernikahan">
+      <div class="lock-arch-shell">
+        <svg class="arch-filigree-svg" viewBox="0 0 360 490" fill="none" aria-hidden="true">
+          <path d="M14 476 V180 C14 82 88 14 180 14 C272 14 346 82 346 180 V476 Z" stroke="rgba(229,195,116,0.42)" stroke-width="1.2" />
+          <path d="M24 466 V182 C24 91 93 24 180 24 C267 24 336 91 336 182 V466 Z" stroke="rgba(229,195,116,0.2)" stroke-width="1" stroke-dasharray="3 5" />
+        </svg>
+
+        <div class="lock-inner">
+          <div class="lock-portrait-ring">
+            <img src="./photos/akad_02.jpg" alt="Dya dan Nanda" style="object-position: 50% 60%;" />
+          </div>
+          <span class="lock-date-stamp">KAMIS • 17 DESEMBER 2026</span>
+          <h1 class="wedding-script-sm">Dya &amp; Nanda</h1>
+          <p class="lock-prompt">Masukkan 8 digit tanggal bahagia Bu Yuli</p>
+
+          <div class="pin-beads" id="pin-beads" aria-label="Progres Kode">
+            <span class="pin-bead"></span>
+            <span class="pin-bead"></span>
+            <span class="pin-bead"></span>
+            <span class="pin-bead"></span>
+            <span class="pin-bead"></span>
+            <span class="pin-bead"></span>
+            <span class="pin-bead"></span>
+            <span class="pin-bead"></span>
+          </div>
+
+          <div class="pin-feedback" id="pin-feedback" aria-live="polite">Petunjuk: DDMMYYYY hari ini</div>
+
+          <div class="keypad-grid" id="keypad-grid">
+            <button type="button" class="key-btn" data-key="1">1</button>
+            <button type="button" class="key-btn" data-key="2">2</button>
+            <button type="button" class="key-btn" data-key="3">3</button>
+            <button type="button" class="key-btn" data-key="4">4</button>
+            <button type="button" class="key-btn" data-key="5">5</button>
+            <button type="button" class="key-btn" data-key="6">6</button>
+            <button type="button" class="key-btn" data-key="7">7</button>
+            <button type="button" class="key-btn" data-key="8">8</button>
+            <button type="button" class="key-btn" data-key="9">9</button>
+            <button type="button" class="key-btn key-util" data-key="clear">C</button>
+            <button type="button" class="key-btn" data-key="0">0</button>
+            <button type="button" class="key-btn key-util" data-key="back" aria-label="Hapus">⌫</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 1: 3D VELVET WAX-SEAL ENVELOPE OVERLAY -->
+    <section class="viewport-stage" id="stage-envelope" aria-label="Amplop Spesial 3D">
+      <div class="envelope-hud-top">
+        <span class="kicker-gold">SEPULUH RIBU DOA DARI 11 TJKT 1</span>
+        <h2 class="envelope-heading">A Special Letter for <span class="wedding-script-inline">Bu Yuli</span></h2>
+      </div>
+      <div class="envelope-hud-bottom">
+        <button type="button" class="btn-wax-open" id="btn-open-wax">
+          <span class="wax-dot" aria-hidden="true"></span>
+          <span>Ketuk Segel Lilin Emas untuk Membuka</span>
+        </button>
+        <span class="envelope-sub-hint">Atau klik langsung amplop 3D di atas</span>
+      </div>
+    </section>
+
+    <!-- MAIN INTERACTIVE HUB SHELL (Stages 2..5 — Non-Passive Trail Navigation) -->
+    <main class="main-shell" id="main-shell" hidden>
+      <!-- Top Minimal Floating Header (Vinyl Mini-Toggle + Couple Monogram) -->
+      <header class="floating-top-bar">
+        <div class="brand-monogram">
+          <span class="monogram-script">Dya &amp; Nanda</span>
+          <span class="monogram-divider"></span>
+          <span class="monogram-meta">17 · 12 · 2026</span>
+        </div>
+
+        <button type="button" class="vinyl-pill-btn" id="top-vinyl-toggle" aria-label="Putar atau jeda musik">
+          <span class="mini-disc" id="mini-disc"></span>
+          <span id="top-vinyl-label">Putar Musik</span>
+        </button>
+      </header>
+
+      <!-- STAGE 2: HOME (BASECAMP — ARCH PORTRAIT + ORBITING PHOTOS + VINYL PLAYER) -->
+      <section class="hub-view active" id="view-home" aria-label="Beranda Dya dan Nanda">
+        <div class="home-editorial-canvas">
+          <!-- Left Organic Scrapbook Column: Polaroid Cluster + Vinyl Player -->
+          <div class="home-left-cluster">
+            <div class="home-floating-polaroid tilt-left" data-photo="./photos/drive_06.jpg" data-caption="Keluarga Besar XI TJKT 1 bersama Bu Yuli">
+              <span class="washi-tape"></span>
+              <img src="./photos/drive_06.jpg" alt="Foto Kelas 11 TJKT 1" style="object-position: 50% 66%;" />
+              <span class="pol-hand">11 TJKT 1 • Kenangan</span>
+            </div>
+
+            <!-- Interactive Spinning Vinyl Record Player (TikTok Reference Upgrade) -->
+            <div class="vinyl-turntable" id="vinyl-turntable">
+              <div class="vinyl-platter-wrap">
+                <div class="vinyl-disc" id="vinyl-disc">
+                  <div class="vinyl-grooves"></div>
+                  <div class="vinyl-center-label">
+                    <img src="./photos/drive_02.jpg" alt="Bu Yuli" />
+                  </div>
+                </div>
+                <div class="vinyl-tonearm" id="vinyl-tonearm" aria-hidden="true"></div>
+              </div>
+              <div class="vinyl-info">
+                <span class="vinyl-kicker">PLAY THE MUSIC FIRST</span>
+                <div class="vinyl-song">Dunia Yang Nanti</div>
+                <div class="vinyl-artist">Untuk Hari Bahagia Bu Yuli</div>
+                <button type="button" class="btn-vinyl-play" id="btn-vinyl-main">
+                  <span id="vinyl-play-icon">▶</span>
+                  <span id="vinyl-play-text">Putar Piringan</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Centerpiece: Sculpted Arch Hero Portrait + Custom Calligraphic Wedding Script -->
+          <div class="home-centerpiece">
+            <div class="floral-arch-hero" id="hero-arch-card" title="Ketuk untuk melihat pose akad lainnya">
+              <svg class="hero-arch-ornament" viewBox="0 0 320 410" fill="none" aria-hidden="true">
+                <path d="M12 398 V160 C12 76 78 12 160 12 C242 12 308 76 308 160 V398" stroke="#E5C374" stroke-width="1.4" stroke-opacity="0.72" />
+                <path d="M22 390 V162 C22 85 84 22 160 22 C236 22 298 85 298 162 V390" stroke="#FBF4E9" stroke-width="0.9" stroke-opacity="0.34" stroke-dasharray="4 6" />
+              </svg>
+              <div class="arch-photo-mask">
+                <img id="hero-akad-img" src="./photos/akad_02.jpg" alt="Akad Nikah Dya dan Nanda" style="object-position: 50% 58%;" />
+              </div>
+              <button type="button" class="arch-pose-pill" id="btn-swap-pose">Ganti Pose Akad ↻</button>
+            </div>
+
+            <div class="home-title-lockup">
+              <div class="wedding-kicker">HAPPY WEDDING, BU YULI</div>
+              <h1 class="wedding-script-hero">Dya &amp; Nanda</h1>
+              <!-- Delicate Hand-Drawn Gold Flourish + Equation Underline -->
+              <svg class="title-flourish" viewBox="0 0 280 24" fill="none" aria-hidden="true">
+                <path d="M8 12 C62 2 98 22 140 12 C182 2 218 22 272 12" stroke="#E5C374" stroke-width="1.3" stroke-linecap="round" />
+                <circle cx="140" cy="12" r="3.2" fill="#FBF4E9" />
+              </svg>
+              <p class="home-subtitle">
+                Kamis, 17 Desember 2026 · Persembahan interaktif dari anak wali <strong>11 TJKT 1</strong> — Fendy, Dias, Bayu &amp; Apri.
+              </p>
+
+              <div class="home-cta-group">
+                <button type="button" class="btn-velvet-gold" id="cta-start-journey">
+                  <span>Mulai Jejak Puncak: Bidik Sudut MTK</span>
+                  <span class="btn-arrow" aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Organic Scrapbook Column: Stacked Tilted Polaroids + Postage Stamps -->
+          <div class="home-right-cluster">
+            <div class="home-floating-polaroid tilt-right" data-photo="./photos/akad_01.jpg" data-caption="Dya & Nanda memegang buku nikah — 17 Des 2026">
+              <span class="paper-clip" aria-hidden="true"></span>
+              <img src="./photos/akad_01.jpg" alt="Buku Nikah Dya dan Nanda" style="object-position: 50% 62%;" />
+              <span class="pol-hand">Sah! 17 · 12 · 2026</span>
+            </div>
+
+            <div class="home-floating-polaroid tilt-slight-left compact-pol" data-photo="./photos/drive_08.jpg" data-caption="Kenangan Hari Kartini 11 TJKT 1 depan Gedung B">
+              <span class="washi-tape right"></span>
+              <img src="./photos/drive_08.jpg" alt="Kenangan Gedung B" style="object-position: 50% 68%;" />
+              <span class="pol-hand">Gedung B · XI TJKT 1</span>
+            </div>
+
+            <div class="stamp-strip" aria-label="Prangko Kenangan Bu Yuli">
+              <button type="button" class="postage-stamp" data-photo="./photos/drive_05.jpg" data-caption="Kompak di lapangan bareng Bu Yuli">
+                <img src="./photos/drive_05.jpg" alt="Lapangan Basket" style="object-position: 50% 34%;" />
+              </button>
+              <button type="button" class="postage-stamp" data-photo="./photos/drive_07.jpg" data-caption="Formasi lengkap 11 TJKT 1">
+                <img src="./photos/drive_07.jpg" alt="Formasi Kelas" style="object-position: 50% 66%;" />
+              </button>
+              <button type="button" class="postage-stamp" data-photo="./photos/drive_09.jpg" data-caption="Barisan kebaya dan beskap">
+                <img src="./photos/drive_09.jpg" alt="Gedung B Pose 2" style="object-position: 50% 68%;" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 3: POS 1 — MATH KLINOMETER GAME → 3D FLIPBOOK LETTERS -->
+      <section class="hub-view" id="view-math" aria-label="Pos 1 Klinometer dan Surat">
+        <div class="subview-container" id="math-game-host"></div>
+      </section>
+
+      <section class="hub-view" id="view-letters" aria-label="Album Surat 3D 11 TJKT 1">
+        <div class="letters-layout">
+          <div class="letters-header-row">
+            <div>
+              <div class="klinometer-kicker">POS 02 • ALBUM SURAT 3D 11 TJKT 1</div>
+              <h2 class="editorial-title">Kesan &amp; Pesan untuk Bu Yuli</h2>
+            </div>
+            <div class="student-quick-tabs" id="student-quick-tabs" role="tablist" aria-label="Pilih Pengirim Surat">
+              <button type="button" class="sender-tab active" data-leaf="0">Sampul</button>
+              <button type="button" class="sender-tab" data-leaf="1">Fendy</button>
+              <button type="button" class="sender-tab" data-leaf="2">Dias</button>
+              <button type="button" class="sender-tab" data-leaf="3">Bayu</button>
+              <button type="button" class="sender-tab" data-leaf="4">Apri</button>
+            </div>
+          </div>
+
+          <div class="flipbook-arena">
+            <div class="fb-stage" id="flipbook-stage"></div>
+          </div>
+
+          <div class="flipbook-controls">
+            <button type="button" class="btn-chip-gold" id="fb-prev">← Sebelumnya</button>
+            <span class="fb-page-indicator" id="fb-indicator">Sampul Album</span>
+            <button type="button" class="btn-chip-gold" id="fb-next">Halaman Berikutnya →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 4: POS 3 — AKAD PHOTO PUZZLE GAME -->
+      <section class="hub-view" id="view-puzzle" aria-label="Pos 3 Puzzle Foto Akad">
+        <div class="subview-container" id="puzzle-game-host"></div>
+      </section>
+
+      <!-- STAGE 5: PUNCAK AKAD — BOUQUET BLESSINGS + FULL SCRAPBOOK CLOTHESLINE -->
+      <section class="hub-view" id="view-summit" aria-label="Puncak Doa dan Galeri Scrapbook">
+        <div class="summit-editorial">
+          <div class="summit-hero-band">
+            <div class="klinometer-kicker">PUNCAK AKAD • 17 DESEMBER 2026</div>
+            <h2 class="wedding-script-summit">Barakallah, Dya &amp; Nanda</h2>
+            <p class="editorial-lead center-lead">
+              Dari setiap tanjakan di gunung hingga babak baru dalam rumah tangga — semoga Allah selalu melimpahkan ketenangan, kebahagiaan, dan keberkahan untuk Bu Yuli &amp; Mas Nanda.
+            </p>
+          </div>
+
+          <!-- TikTok-Inspired Floating Blessings Orbiting Floral Bouquet Centerpiece -->
+          <div class="bouquet-constellation">
+            <div class="blessing-col left-col" id="blessing-left"></div>
+            <div class="bouquet-medallion">
+              <div class="bouquet-ring-photo">
+                <img src="./photos/drive_01.jpg" alt="Dya dan Nanda" style="object-position: 50% 56%;" />
+              </div>
+              <svg class="botanical-wreath" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+                <circle cx="110" cy="110" r="102" stroke="#E5C374" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.65" />
+                <circle cx="110" cy="110" r="92" stroke="#FBF4E9" stroke-width="0.9" opacity="0.32" />
+              </svg>
+              <button type="button" class="btn-celebrate" id="btn-celebrate">Rayakan Puncak ✦</button>
+            </div>
+            <div class="blessing-col right-col" id="blessing-right"></div>
+          </div>
+
+          <!-- Full Scrapbook Polaroid Clothesline (Every Real Photo Inspectable) -->
+          <div class="scrapbook-clothesline-wrap">
+            <div class="clothesline-label">KLIPING KENANGAN — KETUK FOTO UNTUK MEMPERBESAR</div>
+            <div class="clothesline-track" id="scrapbook-gallery-track"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM CURVED TRAIL WAYPOINT COMPASS (Non-Passive Stage Navigation) -->
+      <nav class="trail-compass-nav" aria-label="Navigasi Pos Pendakian">
+        <svg class="trail-path-line" viewBox="0 0 600 28" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M24 20 Q160 4 300 14 T576 10" stroke="rgba(229,195,116,0.45)" stroke-width="1.5" stroke-dasharray="5 5" fill="none" />
+        </svg>
+        <div class="trail-waypoints">
+          <button type="button" class="wp-node active" data-target="home">
+            <span class="wp-dot"></span>
+            <span class="wp-label">Basecamp</span>
+          </button>
+          <button type="button" class="wp-node" data-target="math">
+            <span class="wp-dot"></span>
+            <span class="wp-label">Klinometer MTK</span>
+          </button>
+          <button type="button" class="wp-node" data-target="letters">
+            <span class="wp-dot"></span>
+            <span class="wp-label">Surat 11 TJKT 1</span>
+          </button>
+          <button type="button" class="wp-node" data-target="puzzle">
+            <span class="wp-dot"></span>
+            <span class="wp-label">Puzzle Akad</span>
+          </button>
+          <button type="button" class="wp-node" data-target="summit">
+            <span class="wp-dot"></span>
+            <span class="wp-label">Puncak Doa</span>
+          </button>
+        </div>
+      </nav>
+    </main>
+
+    <!-- POLAROID LIGHTBOX INSPECTOR -->
+    <div class="lightbox-modal" id="lightbox-modal" hidden role="dialog" aria-modal="true" aria-label="Pratinjau Foto">
+      <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+      <figure class="lightbox-polaroid">
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Tutup pratinjau">✕</button>
+        <img id="lightbox-img" src="" alt="" />
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
